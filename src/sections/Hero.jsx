@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 const EMAIL = 'hassanahmad.develop@gmail.com';
 
 const INTRO =
-  'Welcome to Hassan Dev Hub — Hassan Ahmad’s portfolio. I build MERN and MEAN stack web applications with clean architecture, responsive interfaces, and reliable full-stack solutions.';
+  'Welcome to **Hassan Dev Hub — Hassan Ahmad’s MERN & MEAN Stack portfolio focused on clean architecture, responsive interfaces, and reliable full-stack applications.';
 
 const TECH = [
   'MongoDB',
@@ -509,7 +509,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      aria-label="Introduction"
+      aria-label={`Hero — ${EMAIL}`}
       ref={heroRef}
       style={{ height: '100svh', maxHeight: '100svh' }}
       className="relative w-full flex flex-col bg-background border-b border-border overflow-hidden"
@@ -562,7 +562,20 @@ const Hero = () => {
             </h1>
 
             <p className="hx-intro text-muted-foreground max-w-md leading-relaxed">
-              {INTRO}
+              {INTRO.split(' ').map((w, i) =>
+                w.startsWith('**') ? (
+                  <strong
+                    key={i}
+                    className="hero-word inline-block mr-[0.28em] font-semibold text-foreground"
+                  >
+                    {w.replaceAll('**', '')}
+                  </strong>
+                ) : (
+                  <span key={i} className="hero-word inline-block mr-[0.28em]">
+                    {w}
+                  </span>
+                )
+              )}
             </p>
 
             <div className="hero-fade hx-buttons flex flex-wrap items-center justify-center lg:justify-start gap-3">
